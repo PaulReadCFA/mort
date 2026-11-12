@@ -113,13 +113,14 @@ function setupInputs() {
 
     // Principal: comma formatting on blur/focus, numeric-only keydown + paste
     if (id === 'principal') {
+      /* Restore commas before the browser decides whether to fire change.
+         A delayed rewrite left the raw digits in place, so leaving an
+         unchanged principal counted as an edit and rebuilt the equations. */
       listen(element, 'blur', () => {
-        setTimeout(() => {
-          const raw = element.value.replace(/,/g, '').trim();
-          if (raw === '') return;
-          const num = Number(raw);
-          if (Number.isFinite(num) && num > 0) element.value = num.toLocaleString('en-US');
-        }, 10);
+        const raw = element.value.replace(/,/g, '').trim();
+        if (raw === '') return;
+        const num = Number(raw);
+        if (Number.isFinite(num) && num > 0) element.value = num.toLocaleString('en-US');
       });
 
       listen(element, 'focus', () => {

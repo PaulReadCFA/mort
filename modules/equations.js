@@ -75,7 +75,7 @@ function renderPMTEquation(result, inputs) {
           </mfrac>
         </mrow>
       </math>
-      <div class="equation-result-main pmt" role="status" aria-live="polite">
+      <div class="equation-result-main pmt">
         = ${formatCurrencyUSD(monthlyPayment)}
       </div>
     </div>
@@ -127,7 +127,7 @@ function renderINTEquation(result, inputs) {
           </mfrac>
         </mrow>
       </math>
-      <div class="equation-result-main int" role="status" aria-live="polite">
+      <div class="equation-result-main int">
         = ${formatCurrencyUSD(int1)}
       </div>
       <div style="font-size:0.8125rem;color:var(--color-gray-600);font-style:italic;text-align:center;margin-top:0.5rem;" aria-hidden="true">
@@ -177,7 +177,7 @@ function renderPRNEquation(result, inputs) {
           <mn mathcolor="${COLORS.INT}">${formatCurrencyUSD(int1).replace('USD ', '')}</mn>
         </mrow>
       </math>
-      <div class="equation-result-main prn" role="status" aria-live="polite">
+      <div class="equation-result-main prn">
         = ${formatCurrencyUSD(prn1)}
       </div>
       <div style="font-size:0.8125rem;color:var(--color-gray-600);font-style:italic;text-align:center;margin-top:0.5rem;" aria-hidden="true">

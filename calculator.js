@@ -16,7 +16,8 @@ import {
   debounce,
   clampNumericInputLength,
   NUMERIC_INPUT_MAX_CHARS,
-  FORMATTED_NUMERIC_INPUT_MAX_CHARS
+  FORMATTED_NUMERIC_INPUT_MAX_CHARS,
+  formatCurrencySpeech
 } from './modules/utils.js';
 import { validateAll, hasErrors } from './modules/validation.js';
 import { allFinite } from './validation-ui.js';
@@ -25,6 +26,8 @@ import {
   updateToggleButtonStates,
   announceView,
   VIEW_ANNOUNCEMENTS,
+  announceResult,
+  clearResultAnnouncement,
 } from './view-toggle.js';
 
 /* ---------- INITIALIZATION ---------- */
@@ -251,7 +254,7 @@ function updateButtonStates() {
 
 /* ---------- RESPONSIVE BEHAVIOR ---------- */
 function detectNarrowScreen() {
-  const narrow = window.innerWidth <= 600;
+  const narrow = window.innerWidth < 768;
   const helper = $('#chart-helper-text');
   const chartBtn = $('#view-chart-btn');
   
@@ -274,6 +277,7 @@ function detectNarrowScreen() {
 /* ---------- UPDATE ALL VIEWS ---------- */
 function clearOutputsForInvalidInputs() {
   destroyChart();
+  clearResultAnnouncement();
 
   const results = $('#results-content');
   if (results) {
@@ -310,6 +314,8 @@ function updateAll(currentState) {
   
   // Update results
   renderResults(result, currentState.inputs);
+  // Headline only: the monthly payment. Everything else stays in the Results card.
+  announceResult(`Monthly payment, ${formatCurrencySpeech(result.monthlyPayment)}.`);
   renderTable(result);
   
   // Update dynamic equations
